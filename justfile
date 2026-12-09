@@ -70,8 +70,8 @@ verify network:
 check-live network:
     node script/deployment.ts check-live {{ network }}
 
-seed-mocks:
-    forge script script/mocks/SeedMocks.s.sol:SeedMocks --rpc-url "$RPC_SEPOLIA" --hardfork amsterdam --broadcast --slow
+seed-mocks *args:
+    forge script script/mocks/SeedMocks.s.sol:SeedMocks --rpc-url "$RPC_SEPOLIA" --hardfork amsterdam --broadcast --slow {{ args }}
 
 # CI equivalent check
 check: fmt-check lint forge-lint test deployment-tests check-coverage build slither check-abis
